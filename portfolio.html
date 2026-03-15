@@ -1,279 +1,429 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <!-- Required meta tags -->
-        
-        <meta name="viewport" content="width=device-width, shrink-to-fit=no">
-        <link rel="icon" href="./img/favicon.png" type="image/png">
-        <title>Portfolio</title>
-        <!-- Bootstrap CSS -->
-        <link rel="stylesheet" href="./portfolio_files/bootstrap.css">
-        <link rel="stylesheet" href="./portfolio_files/style.css">
-        <link rel="stylesheet" href="./portfolio_files/font-awesome.min.css">
-        <link rel="stylesheet" href="./portfolio_files/owl.carousel.min.css">
-        <link rel="stylesheet" href="./portfolio_files/simpleLightbox.css">
-        <link rel="stylesheet" href="./portfolio_files/nice-select.css">
-        <link rel="stylesheet" href="./portfolio_files/animate.css">
-        <link rel="stylesheet" href="./portfolio_files/magnific-popup.css">
-        <link rel="stylesheet" href="./portfolio_files/flaticon.css">
-        <!-- main css -->
-        <link rel="stylesheet" href="./portfolio_files/style(1).css">
-        <link rel="stylesheet" href="./portfolio_files/responsive.css">
-        <style>
-     
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio – Alhossien Waly, ML Engineer">
+    <title>Portfolio – Alhossien Waly</title>
+    <link rel="icon" href="./img/favicon.svg" type="image/svg+xml">
 
-        .g_img_item{
-            
-            width: 350px;
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --bg:        #080d18;
+            --surface:   #0f1626;
+            --card:      #161e30;
+            --border:    #1e2d47;
+            --accent:    #6366f1;
+            --accent-2:  #818cf8;
+            --accent-glow: rgba(99,102,241,0.18);
+            --text:      #e2e8f0;
+            --muted:     #64748b;
+            --muted-2:   #94a3b8;
+            --green:     #10b981;
         }
-        .gallery_f_inner img{
-            height: 350px;
-        justify-content: space-between; /* Distribute space between items */
-         }
-        </style>
-    </head>
-    <body>
-        
-        <!--================Header Menu Area =================-->
-        <header class="header_area navbar_fixed">
-            <div class="main_menu">
-            	<nav class="navbar navbar-expand-lg navbar-light porotfolio">
-					<div class="container box_1620" style="margin-block-start:0">
-						<!-- Brand and toggle get grouped for better mobile display -->
-						<a class="navbar-brand logo_h" href="./index.html"><img src="./portfolio_files/logo.png" width="250"></a>
-						<button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-							<span class="icon-bar "></span>
-							<span class="icon-bar"></span>
-							<span class="icon-bar"></span>
-						</button>
-						<!-- Collect the nav links, forms, and other content for toggling -->
-						<div class="navbar-collapse offset collapse" id="navbarSupportedContent" style="">
-							<ul class="nav navbar-nav menu_nav ml-auto">
-								<li class="nav-item active"><a class="nav-link" href="./index.html">Home</a></li> 
-								 
-								 
-								 
-								<li class="nav-item submenu dropdown">
-									<a href="./portfolio.html#" class="nav-link dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Portfolio</a>
-								</li> 
-								<li class="nav-item"><a class="nav-link" href="https://drive.google.com/file/d/1dfdtwCD38Eif2gcBdkJ9KLaLas8MH92n/view?usp=sharing">CV</a></li>
-							</ul>
-						</div> 
-					</div>
-            	</nav>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; font-size: 15px; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+        .tag {
+            display: inline-block;
+            background: var(--border);
+            color: var(--muted-2);
+            font-size: 12px;
+            font-weight: 500;
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin: 3px;
+        }
+
+        /* ── Navbar ── */
+        #navbar {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 18px 0;
+            transition: background 0.3s, padding 0.3s, box-shadow 0.3s;
+        }
+        #navbar.scrolled {
+            background: rgba(8,13,24,0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 12px 0;
+            box-shadow: 0 1px 0 var(--border);
+        }
+        .nav-inner { display: flex; align-items: center; justify-content: space-between; max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+        .nav-logo { font-size: 17px; font-weight: 700; color: var(--text); text-decoration: none; }
+        .nav-logo span { color: var(--accent-2); }
+        .nav-links { display: flex; gap: 32px; list-style: none; align-items: center; }
+        .nav-links a { color: var(--muted-2); text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--text); }
+        .nav-links .btn-nav { background: var(--accent); color: #fff !important; padding: 7px 18px; border-radius: 6px; font-size: 13px; }
+        .nav-links .btn-nav:hover { background: var(--accent-2); }
+        .nav-toggle { display: none; background: none; border: none; color: var(--text); font-size: 20px; cursor: pointer; }
+        @media (max-width: 768px) {
+            .nav-links { display: none; flex-direction: column; gap: 0; position: absolute; top: 100%; left: 0; right: 0; background: var(--surface); border-bottom: 1px solid var(--border); padding: 12px 0; }
+            .nav-links.open { display: flex; }
+            .nav-links li { padding: 10px 24px; }
+            .nav-toggle { display: block; }
+        }
+
+        /* ── Page Header ── */
+        .page-header {
+            padding: 140px 0 64px;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+        }
+        .page-header h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; color: var(--text); margin-bottom: 10px; }
+        .page-header p { font-size: 16px; color: var(--muted-2); max-width: 540px; }
+        .mono-label { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent-2); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 10px; }
+
+        /* ── Filter ── */
+        .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 40px 0 32px; }
+        .filter-btn {
+            padding: 7px 18px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            background: transparent;
+            color: var(--muted-2);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: border-color 0.2s, color 0.2s, background 0.2s;
+        }
+        .filter-btn:hover, .filter-btn.active {
+            border-color: var(--accent-2);
+            color: var(--accent-2);
+            background: var(--accent-glow);
+        }
+
+        /* ── Project Grid ── */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+            padding-bottom: 96px;
+        }
+        .project-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+            display: flex;
+            flex-direction: column;
+        }
+        .project-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(99,102,241,0.12);
+        }
+        .project-card[data-hidden="true"] { display: none; }
+        .project-img { width: 100%; height: 190px; object-fit: cover; display: block; }
+        .project-img-placeholder {
+            width: 100%; height: 190px;
+            background: linear-gradient(135deg, var(--border) 0%, var(--surface) 100%);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 44px; color: var(--muted);
+        }
+        .project-body { padding: 22px; flex: 1; display: flex; flex-direction: column; }
+        .project-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+        .project-title { font-size: 16px; font-weight: 700; color: var(--text); }
+        .project-status {
+            font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px;
+            white-space: nowrap; flex-shrink: 0;
+        }
+        .status-done { background: rgba(16,185,129,0.1); color: var(--green); }
+        .status-ongoing { background: rgba(99,102,241,0.1); color: var(--accent-2); }
+        .status-paused { background: rgba(100,116,139,0.15); color: var(--muted-2); }
+        .project-desc { font-size: 13px; color: var(--muted-2); line-height: 1.7; flex: 1; margin-bottom: 14px; }
+        .project-tags { margin-bottom: 14px; }
+        .project-links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
+        .project-link {
+            display: inline-flex; align-items: center; gap: 6px;
+            font-size: 12px; font-weight: 600; color: var(--accent-2);
+            text-decoration: none; padding: 5px 12px;
+            border: 1px solid var(--border); border-radius: 6px;
+            transition: border-color 0.2s, background 0.2s;
+        }
+        .project-link:hover { border-color: var(--accent-2); background: var(--accent-glow); color: var(--accent-2); }
+
+        /* ── Footer ── */
+        footer { background: var(--bg); border-top: 1px solid var(--border); padding: 32px 0; text-align: center; }
+        footer p { font-size: 13px; color: var(--muted); }
+        footer span { color: var(--accent-2); }
+    </style>
+</head>
+<body>
+
+<!-- ─── Navbar ─── -->
+<nav id="navbar">
+    <div class="nav-inner">
+        <a class="nav-logo" href="./index.html">A. Waly<span>.</span></a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+            <i class="fa fa-bars"></i>
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="./index.html#about">About</a></li>
+            <li><a href="./index.html#experience">Experience</a></li>
+            <li><a href="./index.html#skills">Skills</a></li>
+            <li><a href="./portfolio.html" class="active">Projects</a></li>
+            <li><a href="./index.html#publications">Publications</a></li>
+            <li><a href="./index.html#contact">Contact</a></li>
+            <li><a class="btn-nav" href="https://drive.google.com/file/d/1dfdtwCD38Eif2gcBdkJ9KLaLas8MH92n/view?usp=sharing" target="_blank"><i class="fa fa-file-alt"></i> Resume</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- ─── Page Header ─── -->
+<div class="page-header">
+    <div class="container" style="max-width:1140px">
+        <p class="mono-label">// all projects</p>
+        <h1>My Projects</h1>
+        <p>A collection of ML, computer vision, and software projects — from research to production.</p>
+    </div>
+</div>
+
+<!-- ─── Projects ─── -->
+<div class="container" style="max-width:1140px">
+    <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="ml">ML / CV</button>
+        <button class="filter-btn" data-filter="android">Android</button>
+        <button class="filter-btn" data-filter="done">Done</button>
+        <button class="filter-btn" data-filter="ongoing">Ongoing</button>
+    </div>
+
+    <div class="projects-grid" id="projectsGrid">
+
+        <div class="project-card" data-category="ml ongoing">
+            <img class="project-img" src="./projects/graduation-project/img/2.png" alt="Invizo – AHDoc">
+            <div class="project-body">
+                <div class="project-header">
+                    <div class="project-title">Invizo – AHDoc</div>
+                    <span class="project-status status-ongoing">Ongoing</span>
+                </div>
+                <p class="project-desc">End-to-end Arabic handwritten document OCR system. Swin v2–BERT encoder-decoder with 96%+ CRR. 132K+ synthetic training images, Flask REST API on AWS.</p>
+                <div class="project-tags">
+                    <span class="tag">Python</span><span class="tag">Deep Learning</span><span class="tag">Computer Vision</span><span class="tag">Flask</span><span class="tag">AWS</span>
+                </div>
+                <div class="project-links">
+                    <a class="project-link" href="./projects/graduation-project/project.html"><i class="fa fa-arrow-right"></i> Details</a>
+                    <a class="project-link" href="https://arxiv.org/abs/2502.05277" target="_blank"><i class="fa fa-file-alt"></i> arXiv</a>
+                </div>
             </div>
-        </header>
-        <!--================Header Menu Area =================-->
-        
-        <!--================Home Banner Area =================-->
-        
-        <!--================End Home Banner Area =================-->
-        
-        <!--================Home Gallery Area =================-->
-        <section class="home_gallery_area p_120">
-        	<div class="container">
-        		<div class="main_title">
-        			<h2>My Latest Projects</h2>
-        			
-        		</div>
-        		<div class="isotope_fillter">
-        			<ul class="gallery_filter list">
-						<li class="active" data-filter="*"><a href="./portfolio.html#">All</a></li>
-						<li data-filter=".done"><a href="./portfolio.html">Done</a></li>
-						<li data-filter=".ongoing"><a href="./portfolio.html">On-Going</a></li>
-						<li data-filter=".paused"><a href="./portfolio.html">Paused</a></li>
-						
-					</ul>
-        		</div>
-        	</div>
-        	<div class="container">
-        		<div class="gallery_f_inner row imageGallery1" style="position: relative; height: 669.526px;">
-        			<div class="col-lg-4 col-md-4 col-sm-6 ongoing" style="position: absolute; left: 0px; top: 0px;">
-        				<div class="h_gallery_item">
-                            <a href="./projects/graduation-project/project.html">
-        					<div class="g_img_item">
-        						<img class="img-fluid" src="./projects/graduation-project/img/2.png" alt="">
-        					</div>
-        					<div class="g_item_text">
-        						<h4>Arabic Handwritten OCR Data Listing system</h4>
-                                
-                            </a>
-        						<p>Deep Learning, Image Processing, Computer Vision</p>
-        					</div>
-                            
-        				</div>
-        			</div>
-        			<div class="col-lg-4 col-md-4 col-sm-6 done" style="position: absolute; left: 239.988px; top: 0px;">
-        				<div class="h_gallery_item">
-                            <a href="./projects/3d-voxels/project.html">
-        					<div class="g_img_item">
-        						<img class="img-fluid" src="./projects/3d-voxels/img/2.png" alt="">
-        					</div>
-        					<div class="g_item_text">
-        						<h4>AI 3D AutoEncoder</h4>
-                                
-                            </a>
-        						<p>Python ,3D-AutoEncoder, Deep Learning, image Processing, PyTorch-Mobile</p>
-        					</div>
-                            
-        				</div>
-        			</div>
-        			<div class="col-lg-4 col-md-4 col-sm-6 done" style="position: absolute; left: 479.976px; top: 0px;">
-        				<div class="h_gallery_item">
-                            <a href="./projects/Grocery-shop/project.html">
-        					<div class="g_img_item">
-        						<img class="img-fluid" src="./projects/Grocery-shop/img/3.jpg" alt="">
-        					</div>
-        					<div class="g_item_text">
-        						<h4>Grocery Shop Application</h4>
-                                
-                            </a>
-        						<p>Android</p>
-        					</div>
-                            
-        				</div>
-        			</div>
-        			<div class="col-lg-4 col-md-4 col-sm-6 done" style="position: absolute; left: 0px; top: 334.763px;">
-        				<div class="h_gallery_item">
-                            <a href="./projects/16-mbti-prediction/project.html">
-        					<div class="g_img_item">
-        						<img class="img-fluid" src="./projects/16-mbti-prediction/img/2.png" alt="">
-        					</div>
-        					<div class="g_item_text">
-        						<h4>16 MBTI Indicator</h4>
-                               
-                            </a>
-        						<p>Machine Learning, Deep Learning</p>
-        					</div>
-                            
-        				</div>
-        			</div>
-        			<div class="col-lg-4 col-md-4 col-sm-6 done" style="position: absolute; left: 239.988px; top: 334.763px;">
-        				<div class="h_gallery_item">
-                            <a href="./projects/NetworkGaphI/project.html">
-        					<div class="g_img_item">
-        						<img class="img-fluid" src="./projects/NetworkGaphI/img/2.png" alt="">
-        					</div>
-        					<div class="g_item_text">
-        						<h4>NetworkGraphI</h4>
-                                
-                            </a>
-        						<p>Data Analysis</p>
-        					</div>
-                            
-        				</div>
-        			</div>
-        			<div class="col-lg-4 col-md-4 col-sm-6 done" style="position: absolute; left: 479.976px; top: 334.763px;">
-        				<div class="h_gallery_item">
-                            <a href="./projects/Location-Reminder/project.html">
-        					<div class="g_img_item">
-        						<img class="img-fluid" src="./projects/Location-Reminder/img/4.jpg" alt="">
-        					</div>
-        					<div class="g_item_text">
-        						<h4>Location Reminder Application</h4>
-                            </a>
-        						<p>Android</p>
-        					</div>
-                            
-        				</div>
-        			</div>
-                    <div class="col-lg-4 col-md-4 col-sm-6 done" style="position: absolute; left: 0px; top: 669.526px;">
-        				<div class="h_gallery_item">
-                            <a href="./projects/clinic-app/project.html">
-        					<div class="g_img_item">
-        						<img class="img-fluid" src="./projects/clinic-app/img/2.png" alt="">
-        					</div>
-        					<div class="g_item_text">
-        						<h4>Clinic Application</h4>
-                            </a>
-        						<p>Android</p>
-        					</div>
-                            
-        				</div>
-        			</div>
-        			<div class="col-lg-4 col-md-4 col-sm-6 done" style="position: absolute; left: 239.988px; top: 669.526px;">
-        				<div class="h_gallery_item">
-                            <a href="./projects/Flight-Delay-Estimator/project.html">
-        					<div class="g_img_item">
-        						<img class="img-fluid" src="./projects/Flight-Delay-Estimator/img/2.png" alt="">
-        					</div>
-        					<div class="g_item_text">
-        						<h4 href="./project.html">Flight Delay Estimator</h4>
-                                
-                            </a>
-        						<p>Android, Machine Learning</p>
-        					</div>
-                            
-        				</div>
-        			</div>
-        			<div class="col-lg-4 col-md-4 col-sm-6 done" style="position: absolute; left: 479.976px; top: 669.526px;">
-        				<div class="h_gallery_item">
-                            <a href="./projects/asteroid-rader/project.html">
-        					<div class="g_img_item">
-        						<img class="img-fluid" src="./projects/asteroid-rader/img/2.png" alt="">
-        					</div>
-        					<div class="g_item_text">
-        						<h4 href="./project.html">Asteroid Rader</h4>
-                                
-                            </a>
-        						<p>Android</p>
-        					</div>
-                            
-        				</div>
-        			</div>
-        		</div>
-        		
-        	</div>
-        </section>
-        <!--================End Home Gallery Area =================-->
-        
-        <!--================Footer Area =================-->
-        <footer class="footer_area p_120">
-        	<div class="container">
-        		<div class="row footer_inner">
-        			<div class="col-lg-5 col-sm-6">
-        				<aside class="f_widget ab_widget">
-        					<div class="f_title">
-        						<h3>Contact</h3>
-                                <ul class="list basic_info"  style="padding-top:10px;padding-bottom:5px">
-										<li><a><i class="fa fa-phone"></i>    +20 121-288-9678</a></li>
-										<li><a><i class="fa fa-envelope-o"></i>    alhossien.waly@ejust.edu.eg</a></li>
-									</ul>
-									<ul style="padding: 5px; margin: 0; list-style-type: none;">
-										
-										<li style="display: inline-block; margin-right: 10px;"><a href="https://www.linkedin.com/in/alhossien-waly/"><i class="fa fa-linkedin"></i></a></li>
-										<li style="display: inline-block; margin-right: 10px;"><a href="https://github.com/Hedrax"><i class="fa fa-github"></i></a></li>
-                                        <li style="display: inline-block; margin-right: 10px;"><a href="mailto:%20alhossien.waly@ejust.edu.eg"><i class="fa fa-envelope-o"></i></a></li>
-									</ul>
-        					</div>
-        					
-        				</aside>
-        			</div>
-        			
-        			
-        		</div>
-        	</div>
-        </footer>
-        <!--================End Footer Area =================-->
-        
-        
-        
-        
-        <!-- Optional JavaScript -->
-        <!-- jQuery first, then Popper.js, then Bootstrap JS -->
-        <script src="./portfolio_files/jquery-3.3.1.min.js.download"></script>
-        <script src="./portfolio_files/popper.js.download"></script>
-        <script src="./portfolio_files/bootstrap.min.js.download"></script>
-        <script src="./portfolio_files/stellar.js.download"></script>
-        <script src="./portfolio_files/simpleLightbox.min.js.download"></script>
-        <script src="./portfolio_files/jquery.nice-select.min.js.download"></script>
-        <script src="./portfolio_files/imagesloaded.pkgd.min.js.download"></script>
-        <script src="./portfolio_files/isotope.pkgd.min.js.download"></script>
-        <script src="./portfolio_files/owl.carousel.min.js.download"></script>
-        <script src="./portfolio_files/jquery.magnific-popup.min.js.download"></script>
-        <script src="./portfolio_files/jquery.ajaxchimp.min.js.download"></script>
-        <script src="./portfolio_files/jquery.waypoints.min.js.download"></script>
-        <script src="./portfolio_files/jquery.counterup.min.js.download"></script>
-        <script src="./portfolio_files/mail-script.js.download"></script>
-        <script src="./portfolio_files/theme.js.download"></script>
-    
-</body></html>
+        </div>
+
+        <div class="project-card" data-category="ml done">
+            <div class="project-img-placeholder"><i class="fa fa-robot"></i></div>
+            <div class="project-body">
+                <div class="project-header">
+                    <div class="project-title">Sanad Bot</div>
+                    <span class="project-status status-done">Done</span>
+                </div>
+                <p class="project-desc">Arabic-language RAG chatbot over 45,500-article Sanad corpus (7 categories). Built with LangChain, Gemini API, and a multilingual tokenizer. PyQt5 GUI.</p>
+                <div class="project-tags">
+                    <span class="tag">Python</span><span class="tag">LangChain</span><span class="tag">RAG</span><span class="tag">LLMs</span><span class="tag">PyQt5</span>
+                </div>
+                <div class="project-links">
+                    <a class="project-link" href="https://github.com/Hedrax" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="project-card" data-category="ml done">
+            <img class="project-img" src="./projects/3d-voxels/img/2.png" alt="ImgVox">
+            <div class="project-body">
+                <div class="project-header">
+                    <div class="project-title">ImgVox</div>
+                    <span class="project-status status-done">Done</span>
+                </div>
+                <p class="project-desc">3D voxel reconstruction from 2D images using a deep autoencoder. On-device inference via PyTorch Mobile. Binary voxel I/O and full image preprocessing pipeline.</p>
+                <div class="project-tags">
+                    <span class="tag">Python</span><span class="tag">PyTorch Mobile</span><span class="tag">3D AutoEncoder</span>
+                </div>
+                <div class="project-links">
+                    <a class="project-link" href="./projects/3d-voxels/project.html"><i class="fa fa-arrow-right"></i> Details</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="project-card" data-category="ml done">
+            <img class="project-img" src="./projects/16-mbti-prediction/img/2.png" alt="16 MBTI Indicator">
+            <div class="project-body">
+                <div class="project-header">
+                    <div class="project-title">16 MBTI Indicator</div>
+                    <span class="project-status status-done">Done</span>
+                </div>
+                <p class="project-desc">Personality type prediction using machine learning and deep learning models trained on MBTI datasets.</p>
+                <div class="project-tags">
+                    <span class="tag">Machine Learning</span><span class="tag">Deep Learning</span><span class="tag">NLP</span>
+                </div>
+                <div class="project-links">
+                    <a class="project-link" href="./projects/16-mbti-prediction/project.html"><i class="fa fa-arrow-right"></i> Details</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="project-card" data-category="ml done">
+            <img class="project-img" src="./projects/NetworkGaphI/img/2.png" alt="NetworkGraphI">
+            <div class="project-body">
+                <div class="project-header">
+                    <div class="project-title">NetworkGraphI</div>
+                    <span class="project-status status-done">Done</span>
+                </div>
+                <p class="project-desc">Network topology analysis and visualization using graph algorithms and data analysis tools.</p>
+                <div class="project-tags">
+                    <span class="tag">Data Analysis</span><span class="tag">Graph Algorithms</span>
+                </div>
+                <div class="project-links">
+                    <a class="project-link" href="./projects/NetworkGaphI/project.html"><i class="fa fa-arrow-right"></i> Details</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="project-card" data-category="ml android done">
+            <img class="project-img" src="./projects/Flight-Delay-Estimator/img/2.png" alt="Flight Delay Estimator">
+            <div class="project-body">
+                <div class="project-header">
+                    <div class="project-title">Flight Delay Estimator</div>
+                    <span class="project-status status-done">Done</span>
+                </div>
+                <p class="project-desc">Android app that predicts flight delay using a machine learning model deployed via ONNX for on-device inference.</p>
+                <div class="project-tags">
+                    <span class="tag">Android</span><span class="tag">Machine Learning</span><span class="tag">ONNX</span>
+                </div>
+                <div class="project-links">
+                    <a class="project-link" href="./projects/Flight-Delay-Estimator/project.html"><i class="fa fa-arrow-right"></i> Details</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="project-card" data-category="android done">
+            <img class="project-img" src="./projects/Grocery-shop/img/3.jpg" alt="Grocery Shop">
+            <div class="project-body">
+                <div class="project-header">
+                    <div class="project-title">Grocery Shop App</div>
+                    <span class="project-status status-done">Done</span>
+                </div>
+                <p class="project-desc">Native Android grocery shopping application with product browsing, cart management, and order flow.</p>
+                <div class="project-tags">
+                    <span class="tag">Android</span><span class="tag">Kotlin</span>
+                </div>
+                <div class="project-links">
+                    <a class="project-link" href="./projects/Grocery-shop/project.html"><i class="fa fa-arrow-right"></i> Details</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="project-card" data-category="android done">
+            <img class="project-img" src="./projects/Location-Reminder/img/4.jpg" alt="Location Reminder">
+            <div class="project-body">
+                <div class="project-header">
+                    <div class="project-title">Location Reminder</div>
+                    <span class="project-status status-done">Done</span>
+                </div>
+                <p class="project-desc">Android app that triggers reminders based on geofencing — set a note and get notified when you arrive at a location.</p>
+                <div class="project-tags">
+                    <span class="tag">Android</span><span class="tag">Geofencing</span><span class="tag">Kotlin</span>
+                </div>
+                <div class="project-links">
+                    <a class="project-link" href="./projects/Location-Reminder/project.html"><i class="fa fa-arrow-right"></i> Details</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="project-card" data-category="android done">
+            <img class="project-img" src="./projects/clinic-app/img/2.png" alt="Clinic Application">
+            <div class="project-body">
+                <div class="project-header">
+                    <div class="project-title">Clinic Application</div>
+                    <span class="project-status status-done">Done</span>
+                </div>
+                <p class="project-desc">Android clinic management app for appointment booking, patient records, and doctor scheduling.</p>
+                <div class="project-tags">
+                    <span class="tag">Android</span><span class="tag">Java</span>
+                </div>
+                <div class="project-links">
+                    <a class="project-link" href="./projects/clinic-app/project.html"><i class="fa fa-arrow-right"></i> Details</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="project-card" data-category="android done">
+            <img class="project-img" src="./projects/asteroid-rader/img/2.png" alt="Asteroid Radar">
+            <div class="project-body">
+                <div class="project-header">
+                    <div class="project-title">Asteroid Radar</div>
+                    <span class="project-status status-done">Done</span>
+                </div>
+                <p class="project-desc">Android app consuming NASA's NeoWs API to track near-Earth asteroids with details on size, velocity, and hazard status.</p>
+                <div class="project-tags">
+                    <span class="tag">Android</span><span class="tag">REST API</span><span class="tag">Kotlin</span>
+                </div>
+                <div class="project-links">
+                    <a class="project-link" href="./projects/asteroid-rader/project.html"><i class="fa fa-arrow-right"></i> Details</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- ─── Footer ─── -->
+<footer>
+    <p>Built by <span>Alhossien Waly</span> &nbsp;·&nbsp; <a href="https://github.com/Hedrax" target="_blank" style="color:var(--muted);text-decoration:none;">github.com/Hedrax</a></p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Navbar scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 40);
+    });
+    navbar.classList.add('scrolled');
+
+    // Mobile nav
+    document.getElementById('navToggle').addEventListener('click', () => {
+        document.getElementById('navLinks').classList.toggle('open');
+    });
+    document.querySelectorAll('#navLinks a').forEach(a => {
+        a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+    });
+
+    // Filter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.project-card');
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const filter = btn.dataset.filter;
+            cards.forEach(card => {
+                const cats = card.dataset.category || '';
+                if (filter === 'all' || cats.includes(filter)) {
+                    card.removeAttribute('data-hidden');
+                } else {
+                    card.setAttribute('data-hidden', 'true');
+                }
+            });
+        });
+    });
+</script>
+
+</body>
+</html>
