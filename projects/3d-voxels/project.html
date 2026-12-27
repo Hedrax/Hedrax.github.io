@@ -1,238 +1,57 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <link rel="icon" href="../../img/favicon.png" type="image/png">
-    <title>Project Details</title>
-    <!-- Bootstrap CSS -->
-    <link rel="stylesheet" href="../../index_files/bootstrap.css">
-    <link rel="stylesheet" href="../../index_files/style.css">
-    <link rel="stylesheet" href="../../index_files/font-awesome.min.css">
-    <link rel="stylesheet" href="../../index_files/owl.carousel.min.css">
-    <link rel="stylesheet" href="../../index_files/simpleLightbox.css">
-    <link rel="stylesheet" href="../../index_files/nice-select.css">
-    <link rel="stylesheet" href="../../index_files/animate.css">
-    <link rel="stylesheet" href="../../index_files/magnific-popup.css">
-    <link rel="stylesheet" href="../../index_files/flaticon.css">
-    <!-- main css -->
-    <link rel="stylesheet" href="../../index_files/style(1).css">
-    <link rel="stylesheet" href="../../index_files/responsive.css">
-    <style>
-        .container {
-            position: relative;
-
-        }
-
-        .image-view {
-            float: center;
-            width: 40%;
-            position: relative;
-            overflow: hidden;
-            display: flex;
-        }
-
-        
-        @media (max-width: 767px) {
-        .description{
-            display: contents;
-        }
-        
-        .image-view{
-            display: inline
-        }
-    }
-        .image-view img {
-            max-width: 100%;
-            height: 600px;
-            display: block;
-            
-        }
-
-        .nav-buttons {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 40px;
-            text-align: center;
-        }
-
-        .nav-buttons button {
-            background: rgba(255, 255, 255, 0.5);
-            border: none;
-            color: #333;
-            font-size: 20px;
-            padding: 10px;
-            margin: 0;
-            cursor: pointer;
-        }
-
-        .nav-buttons button:hover {
-            background: rgba(255, 255, 255, 0.8);
-        }
-
-        .description {
-            position: absolute;
-            top: 0;
-            left: calc(40% + 20px); /* Width of the image + margin */
-            width: 60%; /* Remaining width */
-            padding: 40px;
-            color: black;
-        }
-
-        .topics {
-            clear: both;
-            padding: 10px 0px;
-        }
-
-        .topics ul {
-            list-style-type: none;
-            margin: 0;
-        }
-
-        .topics ul li {
-            display: inline;
-            margin-right: 8px;;
-            font-weight: bold;
-        }
-
-        .github-button {
-            margin-top: 20px;
-            background-color: #222;
-            color: #fff;
-            border: none;
-            padding: 10px 20px;
-            font-size: 16px;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-block;
-        }
-
-        .github-button:hover {
-            background-color: #ffffff;
-        }
-    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ImgVox rebuilds 3D shapes from 2D images.">
+    <meta property="og:title" content="ImgVox – Alhossien Waly">
+    <meta property="og:description" content="ImgVox rebuilds 3D shapes from 2D images.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://hedrax.github.io/img/personal-1.jpg">
+    <title>ImgVox – Alhossien Waly</title>
+    <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../../site.css">
 </head>
 <body>
 
-<!-- Header Menu Area -->
-<header class="header_area navbar_fixed">
-    <div class="main_menu">
-        <nav class="navbar navbar-expand-lg navbar-light">
-            <div class="container box_1620">
-                <a class="navbar-brand logo_h" href="../../index.html"><img src="../../index_files/logo.png" alt="" width="250"></a>
-                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="true" aria-label="Toggle navigation">
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                </button>
-                <div class="navbar-collapse offset collapse show" id="navbarSupportedContent" style="">
-                    <ul class="nav navbar-nav menu_nav ml-auto">
-                        <li class="nav-item active"><a class="nav-link" href="../../index.html">Home</a></li>
-                        <li class="nav-item"><a class="nav-link" href="../../portfolio.html">portofolio</a></li>
-                        <li class="nav-item"><a class="nav-link" href="https://drive.google.com/file/d/1dfdtwCD38Eif2gcBdkJ9KLaLas8MH92n/view?usp=sharing">CV</a></li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
+<nav id="navbar" class="scrolled">
+    <div class="nav-inner">
+        <a class="nav-logo" href="../../index.html#hero">A. Waly<span>.</span></a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><i class="fa fa-bars"></i></button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="../../index.html#about">About</a></li>
+            <li><a href="../../index.html#work">Work</a></li>
+            <li><a href="../../index.html#experience">Experience</a></li>
+            <li><a href="../../index.html#skills">Skills</a></li>
+            <li><a href="../../index.html#publications">Publications</a></li>
+            <li><a href="../../index.html#contact">Contact</a></li>
+            <li><a class="btn-nav" href="../../Alhossien-Waly-Resume.pdf" target="_blank"><i class="fa fa-file-alt"></i> Resume</a></li>
+        </ul>
     </div>
-</header>
-<!-- Header Menu Area -->
+</nav>
 
-<!-- Home Banner Area -->
-<section class="home_banner_area">
-    <div class="container box_1620">
-        <div class="image-view" style="justify-content: center;align-items: center;">
-            <img id="projectImage" src="./img/2.png" alt="Project Image">
-            <div class="nav-buttons" style="left: 0;">
-                <button onclick="previousImage()"><i class="fa fa-chevron-left"></i></button>
-            </div>
-            <div class="nav-buttons" style="right: 0;">
-                <button onclick="nextImage()"><i class="fa fa-chevron-right"></i></button>
-            </div>
-        </div>
+<header class="page-head"><div class="wrap" style="max-width:900px"><a class="back" href="../../index.html#work">← Back to work</a><h1>ImgVox: 3D shapes from 2D images</h1><p class="intro">A deep learning project that rebuilds an object as a 3D voxel model from one or more pictures.</p></div></header>
+<main class="article"><div class="wrap">
+<figure class="figure" style="max-width:640px"><img src="../../img/imgvox.jpg" alt="A yellow chair and its reconstructed voxel model"><figcaption>Input image on the left, reconstructed 3D model on the right.</figcaption></figure>
+<h2>How it works</h2>
+<figure class="figure"><div class="flow"><div class="step"><b>Encoder</b><span>Reads each image</span></div><div class="step"><b>Decoder</b><span>Builds a rough 3D grid</span></div><div class="step"><b>Merger</b><span>Combines several views</span></div><div class="step"><b>Refiner</b><span>Cleans up the shape</span></div></div></figure>
+<p>The design follows the Pix2Vox research paper. I exported the best model with PyTorch Mobile so that it can run on a phone without a server.</p>
+<div class="cta-row"><a class="btn-primary-custom" href="https://github.com/Hedrax/ImgVox" target="_blank"><i class="fab fa-github"></i> GitHub</a><a class="btn-outline-custom" href="https://github.com/hzxie/Pix2Vox" target="_blank">Pix2Vox</a></div>
 
-        <div class="description">
-            <h1>AI 3D AutoEncoder </h1>
-            <h3 style="padding:10px">Project Details</h3>
-            <p style="padding-left:10px">The Project is about 2D:3D autoencoder to convert 2D images into 3D voxel grid representation. The model consists of encoder, decoder, refiner, and merger for multiple images of one object. 
-                                        <br>The project follows the PIX2VOX research paper.
-                                        <br>The final results are plt files of the best weights model extracted and optimized using PyTorch-Mobile for mobile application local deployment perpose and can be found in the GitHub repo.
-                    
-        <!-- Topics Area -->
-        <div class="topics">
-            <div class="container">
-                <ul style="padding:0px;">
-                    <li>Python</li>
-                    <li>3D-AutoEncoder</li>
-                    <li>3D</li>
-                    <li>PyTorch-Mobile</li>
-                    <li>Deep-Learning</li>
-                    <li>Image-Processing</li>
-                </ul>
-            </div>
-            
-        </div>
-            <a href="https://github.com/Hedrax/ImgVox" class="github-button">View on GitHub</a>
-        </div>
-        </div>
-        </div>
-    </div>
-</section>
-<!-- Home Banner Area -->
+</div></main>
 
-   
-        <!--================Footer Area =================-->
-        <footer class="footer_area p_120">
-        	<div class="container">
-        		<div class="row footer_inner">
-        			<div class="col-lg-5 col-sm-6">
-        				<aside class="f_widget ab_widget">
-        					<div class="f_title">
-        						<h3>Contact</h3>
-                                <ul class="list basic_info"  style="padding-top:10px;padding-bottom:5px">
-										<li><a><i class="fa fa-phone"></i>    +20 121-288-9678</a></li>
-										<li><a><i class="fa fa-envelope-o"></i>    alhossien.waly@ejust.edu.eg</a></li>
-									</ul>
-									<ul style="padding: 5px; margin: 0; list-style-type: none;">
-										
-										<li style="display: inline-block; margin-right: 10px;"><a href="https://www.linkedin.com/in/alhossien-waly/"><i class="fa fa-linkedin"></i></a></li>
-										<li style="display: inline-block; margin-right: 10px;"><a href="https://github.com/Hedrax"><i class="fa fa-github"></i></a></li>
-                                        <li style="display: inline-block; margin-right: 10px;"><a href="mailto:%20alhossien.waly@ejust.edu.eg"><i class="fa fa-envelope-o"></i></a></li>
-									</ul>
-        					</div>
-        					
-        				</aside>
-        			</div>
-        			
-        			
-        		</div>
-        	</div>
-        </footer>
-        <!--================End Footer Area =================-->
-        
-        
-<!-- Optional JavaScript -->
-<!-- jQuery first, then Popper.js, then Bootstrap JS -->
-<script src="../../index_files/jquery-3.3.1.min.js.download"></script>
-<script src="../../index_files/popper.js.download"></script>
-<script src="../../index_files/bootstrap.min.js.download"></script>
+<footer>
+    <p>Built by <span>Alhossien Waly</span> &nbsp;·&nbsp; <a href="https://github.com/Hedrax" target="_blank" style="color:var(--muted);text-decoration:none;">github.com/Hedrax</a></p>
+</footer>
 <script>
-    var images = [
-        "./img/2.png",
-        "./img/1.png"
-    ];
-    var currentIndex = 0;
-
-    function nextImage() {
-        currentIndex = (currentIndex + 1) % images.length;
-        document.getElementById("projectImage").src = images[currentIndex];
-    }
-
-    function previousImage() {
-        currentIndex = (currentIndex - 1 + images.length) % images.length;
-        document.getElementById("projectImage").src = images[currentIndex];
-    }
+    const links = document.getElementById('navLinks');
+    document.getElementById('navToggle').addEventListener('click', () => links.classList.toggle('open'));
+    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
 </script>
 </body>
 </html>
