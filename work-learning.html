@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A human-supervised retraining workflow and AI agent access for computer vision models.">
+    <meta property="og:title" content="Models that keep learning after go-live – Alhossien Waly">
+    <meta property="og:description" content="A human-supervised retraining workflow and AI agent access for computer vision models.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://hedrax.github.io/img/personal-1.jpg">
+    <title>Models that keep learning after go-live – Alhossien Waly</title>
+    <link rel="icon" href="./img/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="./site.css">
+</head>
+<body>
+
+<nav id="navbar" class="scrolled">
+    <div class="nav-inner">
+        <a class="nav-logo" href="./index.html#hero">A. Waly<span>.</span></a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><i class="fa fa-bars"></i></button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="./index.html#about">About</a></li>
+            <li><a href="./index.html#work">Work</a></li>
+            <li><a href="./index.html#experience">Experience</a></li>
+            <li><a href="./index.html#skills">Skills</a></li>
+            <li><a href="./index.html#publications">Publications</a></li>
+            <li><a href="./index.html#contact">Contact</a></li>
+            <li><a class="btn-nav" href="./Alhossien-Waly-Resume.pdf" target="_blank"><i class="fa fa-file-alt"></i> Resume</a></li>
+        </ul>
+    </div>
+</nav>
+
+<header class="page-head"><div class="wrap" style="max-width:900px"><a class="back" href="./index.html#work">← Back to work</a><h1>Models that keep learning after go&#8209;live</h1><p class="intro">A model is at its weakest on the day after launch, when it meets things nobody had a picture of.</p></div></header>
+<main class="article"><div class="wrap">
+<h2>The problem</h2>
+<p>Production always brings new parts, new lighting and new defects. Improving a model used to be a small project of its own: collect images, sort them, label them, train, compare. So it happened less often than it should.</p>
+<figure class="figure"><div class="flow"><div class="step"><b>Collect</b><span>New images from production</span></div><div class="step human"><b>Review</b><span>People check and correct the labels</span></div><div class="step"><b>Train</b><span>The next version builds on the last</span></div><div class="step"><b>Compare</b><span>Old and new model on the same test</span></div><div class="step human"><b>Decide</b><span>A person approves the better one</span></div></div><figcaption>After each release, the loop starts again. Green steps always belong to a person.</figcaption></figure>
+<h2>What I did</h2>
+<ul>
+<li><strong>Designed the loop.</strong> Production images flow into the next training round, and people review what matters most.</li>
+<li><strong>Made comparisons fair.</strong> A new model only replaces the old one after both are tested on the same images.</li>
+<li><strong>Opened it to AI agents.</strong> I built a secure connection based on the Model Context Protocol (MCP). Agents can prepare data, start training and write up results, within the permissions they are given.</li>
+</ul>
+<h2>What changed</h2>
+<p>Improving a model became a routine instead of a project. Agents take over the repetitive steps, and people keep the decisions that matter.</p>
+<h2>My role</h2>
+<p>I designed the workflow and led its development, including the agent access and its security.</p>
+<div class="cta-row"><a class="btn-primary-custom" href="./index.html#contact"><i class="fa fa-envelope"></i> Get in Touch</a><a class="btn-outline-custom" href="./index.html#work">More work</a></div>
+</div></main>
+
+<footer>
+    <p>Built by <span>Alhossien Waly</span> &nbsp;·&nbsp; <a href="https://github.com/Hedrax" target="_blank" style="color:var(--muted);text-decoration:none;">github.com/Hedrax</a></p>
+</footer>
+<script>
+    const links = document.getElementById('navLinks');
+    document.getElementById('navToggle').addEventListener('click', () => links.classList.toggle('open'));
+    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+</script>
+</body>
+</html>

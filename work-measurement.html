@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Geometric computer vision that turns images into precise measurements.">
+    <meta property="og:title" content="Turning images into measurements – Alhossien Waly">
+    <meta property="og:description" content="Geometric computer vision that turns images into precise measurements.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://hedrax.github.io/img/personal-1.jpg">
+    <title>Turning images into measurements – Alhossien Waly</title>
+    <link rel="icon" href="./img/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="./site.css">
+</head>
+<body>
+
+<nav id="navbar" class="scrolled">
+    <div class="nav-inner">
+        <a class="nav-logo" href="./index.html#hero">A. Waly<span>.</span></a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><i class="fa fa-bars"></i></button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="./index.html#about">About</a></li>
+            <li><a href="./index.html#work">Work</a></li>
+            <li><a href="./index.html#experience">Experience</a></li>
+            <li><a href="./index.html#skills">Skills</a></li>
+            <li><a href="./index.html#publications">Publications</a></li>
+            <li><a href="./index.html#contact">Contact</a></li>
+            <li><a class="btn-nav" href="./Alhossien-Waly-Resume.pdf" target="_blank"><i class="fa fa-file-alt"></i> Resume</a></li>
+        </ul>
+    </div>
+</nav>
+
+<header class="page-head"><div class="wrap" style="max-width:900px"><a class="back" href="./index.html#work">← Back to work</a><h1>Turning images into measurements</h1><p class="intro">Finding a defect is one thing. Saying exactly how big, how deep or how far apart is a different problem.</p></div></header>
+<main class="article"><div class="wrap">
+<h2>The problem</h2>
+<p>Some quality checks depend on an expert who looks through a microscope and measures by hand. It is slow, and two people can place the same measuring line slightly differently. The rules behind the measurement are often known only to the experts.</p>
+<figure class="figure" style="max-width:640px"><svg viewBox="60 20 520 275" role="img" aria-label="A part outline with reference points, a fitted circle and a measured distance"><rect x="60" y="20" width="520" height="275" fill="#0f1626"/><path d="M150 214C104 160 138 76 222 56c70-17 124 12 190 16 62 4 100 46 82 98-16 54-78 70-140 66-74-4-154 38-204-22z" fill="#6366f1" fill-opacity=".18" stroke="#818cf8" stroke-width="2.5"/><circle cx="234" cy="150" r="78" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="7 5"/><path d="M234 150L306 120" stroke="#10b981" stroke-width="2.5"/><circle cx="234" cy="150" r="4" fill="#10b981"/><path d="M134 268H498M134 258v20M498 258v20" stroke="#e2e8f0" stroke-width="2"/><g fill="#fff"><circle cx="150" cy="214" r="5"/><circle cx="222" cy="56" r="5"/><circle cx="412" cy="72" r="5"/><circle cx="494" cy="170" r="5"/></g></svg><div class="legend"><span><svg viewBox="0 0 28 14"><circle cx="14" cy="7" r="5" fill="#fff"/></svg>Reference points</span><span><svg viewBox="0 0 28 14"><path d="M2 7h24" stroke="#818cf8" stroke-width="3"/></svg>Outline of the part</span><span><svg viewBox="0 0 28 14"><path d="M2 7h24" stroke="#10b981" stroke-width="3" stroke-dasharray="6 3"/></svg>Fitted geometry</span><span><svg viewBox="0 0 28 14"><path d="M2 7h24M2 1v12M26 1v12" stroke="#e2e8f0" stroke-width="2"/></svg>Measurement</span></div><figcaption>Illustration only. The model finds the shapes, and geometry turns them into numbers.</figcaption></figure>
+<h2>What I did</h2>
+<ul>
+<li><strong>Split the problem.</strong> Neural networks find the parts, outlines and key points. Geometry then does the measuring, so every number can be traced back to the image.</li>
+<li><strong>Turned expert rules into software.</strong> I worked out how specialists place each line and angle, and built those rules into the system.</li>
+<li><strong>Planned for unclear images.</strong> When the picture doesn't support a reliable measurement, the system says so and sends it to a person instead of guessing.</li>
+</ul>
+<h2>What changed</h2>
+<p>A manual task became a repeatable one. The result is drawn on top of the image, so an expert can check it at a glance, and the same approach carries over to very different parts.</p>
+<h2>My role</h2>
+<p>Technical lead and main developer of the measurement logic, including the discussions with customers about how each value should be defined.</p>
+<div class="cta-row"><a class="btn-primary-custom" href="./index.html#contact"><i class="fa fa-envelope"></i> Get in Touch</a><a class="btn-outline-custom" href="./index.html#work">More work</a></div>
+</div></main>
+
+<footer>
+    <p>Built by <span>Alhossien Waly</span> &nbsp;·&nbsp; <a href="https://github.com/Hedrax" target="_blank" style="color:var(--muted);text-decoration:none;">github.com/Hedrax</a></p>
+</footer>
+<script>
+    const links = document.getElementById('navLinks');
+    document.getElementById('navToggle').addEventListener('click', () => links.classList.toggle('open'));
+    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+</script>
+</body>
+</html>
