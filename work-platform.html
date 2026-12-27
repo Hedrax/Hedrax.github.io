@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="How I led the move from separate installations to one shared AI platform.">
+    <meta name="description" content="How I designed and built the shared AI platform behind the computer vision projects at elunic.">
     <meta property="og:title" content="One AI platform for every customer – Alhossien Waly">
-    <meta property="og:description" content="How I led the move from separate installations to one shared AI platform.">
+    <meta property="og:description" content="How I designed and built the shared AI platform behind the computer vision projects at elunic.">
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://hedrax.github.io/img/personal-1.jpg">
     <title>One AI platform for every customer – Alhossien Waly</title>
@@ -15,7 +15,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="./site.css">
+    <link rel="stylesheet" href="./site.css?v=2">
 </head>
 <body>
 
@@ -35,24 +35,39 @@
     </div>
 </nav>
 
-<header class="page-head"><div class="wrap" style="max-width:900px"><a class="back" href="./index.html#work">← Back to work</a><h1>One AI platform for every customer</h1><p class="intro">I lead the development of the platform our computer vision projects are built on, from architecture to daily operation.</p></div></header>
+<header class="page-head"><div class="wrap" style="max-width:900px"><a class="back" href="./index.html#work">← Back to work</a><h1>One AI platform for every customer</h1><p class="intro">I designed and built the system behind our computer vision projects, from the first image to the deployed model.</p></div></header>
 <main class="article"><div class="wrap">
-<h2>The problem</h2>
+<dl class="glance">
+<div><dt>Role</dt><dd>Technical lead and main developer</dd></div>
+<div><dt>Started</dt><dd>December 2025</dd></div>
+<div><dt>Scope</dt><dd>Architecture, backend, interface, migration, operation</dd></div>
+<div><dt>Status</dt><dd>In production, in active development</dd></div>
+</dl>
+<h2>The challenge</h2>
 <p>Every customer used to have their own copy of the software. That works for a few customers. As the number grows, every update, fix and new installation has to be repeated, and large image collections make each copy slow.</p>
+<p>Patching the old system would not have solved this. The foundation had to change.</p>
 <figure class="figure"><div class="compare">
 <div><h3>Before: one copy each</h3><div class="cols"><div class="box">Customer A</div><div class="box">Customer B</div><div class="box">Customer C</div><div class="box">Own app</div><div class="box">Own app</div><div class="box">Own app</div><div class="box">Own data</div><div class="box">Own data</div><div class="box">Own data</div></div></div>
 <div><h3>After: one shared platform</h3><div class="cols"><div class="box">Customer A</div><div class="box">Customer B</div><div class="box">Customer C</div></div><div class="box" style="background:rgba(99,102,241,0.16);border-color:var(--accent);color:var(--text);font-weight:600">Shared platform</div><div class="cols"><div class="box">Data A</div><div class="box">Data B</div><div class="box">Data C</div></div></div>
 </div><figcaption>The application is shared. Each customer's data stays separate.</figcaption></figure>
-<h2>What I did</h2>
+<h2>What I built</h2>
+<div class="pillars">
+<div><h3>A shared core</h3><p>One platform for everyone, with each customer's data and access kept apart by design. Heavy work runs in the background, so the screens people use stay responsive.</p></div>
+<div><h3>The full model life cycle</h3><p>Datasets, annotation, training, evaluation and deployment in one place. A model can be followed from its first image to the production line.</p></div>
+<div><h3>Continuous learning</h3><p>Production images feed the next training round, and people review the labels. <a href="./work-learning.html">See how it works</a>.</p></div>
+<div><h3>Access for AI agents</h3><p>A secure connection lets AI agents prepare data, start training and write up results, within the permissions they are given.</p></div>
+</div>
+<h2>The hard part</h2>
+<p>Building a new system is one thing. Moving customers who already depend on the old one is another. Their images, labels and models had grown over years, and none of it could get lost.</p>
+<p>So I built the migration as a product of its own. It moves each customer step by step, shows its progress and keeps the old and new system in sync during the change.</p>
+<h2>The impact</h2>
 <ul>
-<li><strong>Rebuilt it as one shared system.</strong> Everyone uses the same platform, while each customer's data is kept apart by design.</li>
-<li><strong>Kept heavy work out of the way.</strong> Large jobs run in the background, so the screens people use stay responsive.</li>
-<li><strong>Covered the whole model life cycle.</strong> Datasets, annotation, training, evaluation and deployment live in one place.</li>
+<li><strong>For customers:</strong> faster everyday work, and improvements that arrive for everyone at once.</li>
+<li><strong>For the team:</strong> one system to improve and maintain instead of many copies.</li>
+<li><strong>For the business:</strong> a new customer no longer needs their own installation.</li>
 </ul>
-<h2>What changed</h2>
-<p>A new customer no longer needs their own installation, and an improvement reaches everyone at once. The team spends its time on the product instead of on keeping copies in sync.</p>
 <h2>My role</h2>
-<p>Technical lead. I am responsible for the architecture, development, testing, releases, deployment and maintenance, working with a team of data scientists and engineers.</p>
+<p>I designed the architecture and wrote most of the platform myself. As technical lead I am also responsible for testing, releases, deployment and maintenance, together with a team of data scientists and engineers.</p>
 <div class="cta-row"><a class="btn-primary-custom" href="./index.html#contact"><i class="fa fa-envelope"></i> Get in Touch</a><a class="btn-outline-custom" href="./index.html#work">More work</a></div>
 </div></main>
 
